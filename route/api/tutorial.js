@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const mongoose = require("mongoose");
 const passport = require("passport");
+const { requireAdmin } = require("../../middleware/requireAdmin");
 const upload = require("../../utils/uploadFiles");
 const { getVideoDurationInSeconds } = require('get-video-duration')
 
@@ -95,7 +96,7 @@ router.get("/query", async (req, res) => {
 // @desc    Activate a Tutorial
 // @access  Private
 router.patch(
-  '/activate/:id',
+  '/activate/:id', requireAdmin,
   //passport.authenticate('jwt', {session: false}),
   (req, res) => {
     const error = {};
@@ -163,7 +164,7 @@ router.patch(
 // );
 
 
-router.post('/', async (req, res) => {
+router.post('/', requireAdmin, async (req, res) => {
   try {
     const tutorial = Tutorial(req.body);
     const result = await tutorial.save();

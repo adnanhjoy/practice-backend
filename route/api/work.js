@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const mongoose = require("mongoose");
 const passport = require("passport");
+const { requireAdmin } = require("../../middleware/requireAdmin");
 
 //importing the schema
 const Work = require("../../models/Work");
@@ -172,7 +173,7 @@ router.get("user/:id", (req, res) => {
 //     })
 
 
-router.post('/', async (req, res) => {
+router.post('/', requireAdmin, async (req, res) => {
     try {
         const works = Work(req.body)
         const result = await works.save();
@@ -218,7 +219,7 @@ router.post(
 // @desc    Activate a work
 // @access  Private
 router.post(
-    '/activate/:id',
+    '/activate/:id', requireAdmin,
     //passport.authenticate('jwt', {session: false}),
     (req, res) => {
         const error = {};

@@ -2,6 +2,7 @@ const express = require('express');
 const router = express.Router();
 const mongoose = require('mongoose');
 const passport = require('passport');
+const { requireAdmin } = require("../../middleware/requireAdmin");
 
 // Post model
 const Post = require('../../models/Post');
@@ -223,7 +224,7 @@ router.post(
 // @desc    Activate a post
 // @access  Private
 router.post(
-  '/activate/:id',
+  '/activate/:id', requireAdmin,
   //passport.authenticate('jwt', {session: false}),
   (req, res) => {
     const error = {};
