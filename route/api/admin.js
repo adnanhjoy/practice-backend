@@ -3,6 +3,7 @@ const router = express.Router();
 const bcrypt = require("bcrypt");
 const jwt = require("jsonwebtoken");
 const passport = require("passport");
+const { requireAdmin, requireAdminOrFirst } = require("../../middleware/requireAdmin");
 const keys = require("../../config/keys");
 
 //load validation
@@ -20,10 +21,11 @@ router.get("/test", (req, res) => res.json({ msg: "admins Works" }));
 // @route get api/admins/all
 // @desc GET all the admins
 // @access Public
-router.get("/all", (req, res) => {
+router.get("/all", requireAdmin, (req, res) => {
   const errors = {};
 
   Admin.find()
+    .select("-password")
     .then((admins) => {
       if (!admins) {
         errors.noadmins = "There are no admins";
@@ -38,7 +40,7 @@ router.get("/all", (req, res) => {
 // @route post api/admins/register
 // @desc Registers admins.
 // @access Public
-router.post("/register", (req, res) => {
+router.post("/register", requireAdminOrFirst, (req, res) => {
   const { errors, isValid } = validateRegisterInput(req.body);
 
   //Validation Checks

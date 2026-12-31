@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const mongoose = require("mongoose");
 const passport = require("passport");
+const { requireAdmin } = require("../../middleware/requireAdmin");
 var fs = require('fs');
 const SSLCommerz = require('sslcommerz-nodejs');
 const Template = require("../../models/Template")
@@ -14,10 +15,12 @@ const Order = require("../../models/Order");
 const { default: axios } = require("axios");
 const upload = require("../../utils/uploadFiles");
 
+const keys = require("../../config/keys");
+
 let settings = {
     isSandboxMode: true, //false if live version
-    store_id: "benga5ff19adc4d240",
-    store_passwd: "benga5ff19adc4d240@ssl"
+    store_id: keys.sslTemplateStoreId,
+    store_passwd: keys.sslTemplateStorePassword
 }
 
 let sslcommerz = new SSLCommerz(settings);
@@ -73,8 +76,8 @@ router.post("/payment/success", (req, res) => {
     const body = req.body;
     let body_post = {};
     body_post['val_id'] = req.body.val_id;
-    body_post['store_id'] = "benga5ff19adc4d240";
-    body_post['store_passwd'] = "benga5ff19adc4d240@ssl";
+    body_post['store_id'] = keys.sslTemplateStoreId;
+    body_post['store_passwd'] = keys.sslTemplateStorePassword;
 
     axios
         .get("https://sandbox.sslcommerz.com/validator/api/validationserverAPI.php", {
@@ -198,7 +201,7 @@ router.get("/:id", async (req, res) => {
 // @desc Post a template
 // @access Public
 router.post(
-    "/",
+    "/", requireAdmin,
     // passport.authenticate("jwt", { session: false }),
     upload.single("coverPicture"),
     (req, res) => {
@@ -280,7 +283,7 @@ router.post(
 // @route Delete api/template/:id
 // @desc Delete a template
 // @access Public
-router.delete("/:id", async (req, res) => {
+router.delete("/:id", requireAdmin, async (req, res) => {
     try {
         const data = await Template.findByIdAndDelete({ _id: req.params.id });
         res.status(200).json({
@@ -295,7 +298,7 @@ router.delete("/:id", async (req, res) => {
 
 //update route
 
-router.put("/:id", async (req, res) => {
+router.put("/:id", requireAdmin, async (req, res) => {
     try {
         const id = req.params.id;
         console.log(res.body)
@@ -321,7 +324,7 @@ router.put("/:id", async (req, res) => {
 // @desc    Activate a template
 // @access  Private
 router.post(
-    '/activate/:id',
+    '/activate/:id', requireAdmin,
     //passport.authenticate('jwt', {session: false}),
     (req, res) => {
         const error = {};

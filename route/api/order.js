@@ -6,8 +6,10 @@ const Order = require("../../models/Order");
 const SSLCommerzPayment = require('sslcommerz-lts');
 const Template = require('../../models/Template');
 
-const store_id = 'theme6555ae611e489'
-const store_passwd = 'theme6555ae611e489@ssl'
+const keys = require("../../config/keys");
+
+const store_id = keys.sslStoreId
+const store_passwd = keys.sslStorePassword
 const is_live = false //true for live, false for sandbox
 
 // @route   GET api/posts/test

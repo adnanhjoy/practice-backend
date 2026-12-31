@@ -2,6 +2,7 @@ const express = require("express");
 const router = express.Router();
 const mongoose = require("mongoose");
 const passport = require("passport");
+const { requireAdmin } = require("../../middleware/requireAdmin");
 const upload = require("../../utils/uploadFiles");
 
 //Load Service model
@@ -185,7 +186,7 @@ router.get("/casual", (req, res) => {
 // @desc    Activate a post
 // @access  Private
 router.put(
-  '/activate/:id',
+  '/activate/:id', requireAdmin,
   //passport.authenticate('jwt', {session: false}),
   (req,res)=> {
     const error = {};

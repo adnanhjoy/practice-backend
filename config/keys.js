@@ -1,4 +1,18 @@
+require("dotenv").config();
+
+const required = (name) => {
+  const value = process.env[name];
+  if (!value) {
+    throw new Error(`${name} is not set`);
+  }
+  return value;
+};
+
 module.exports = {
-  mongoURI: "mongodb+srv://BengalSoftware:bengal2023@bengalsoftware.o4aevl7.mongodb.net/Bengal_Software_site_data?retryWrites=true&w=majority",
-  secretOrKey: "secretKey",
+  mongoURI: required("MONGO_URI"),
+  secretOrKey: required("JWT_SECRET"),
+  sslStoreId: process.env.SSLCZ_STORE_ID,
+  sslStorePassword: process.env.SSLCZ_STORE_PASSWORD,
+  sslTemplateStoreId: process.env.SSLCZ_TEMPLATE_STORE_ID,
+  sslTemplateStorePassword: process.env.SSLCZ_TEMPLATE_STORE_PASSWORD,
 };
